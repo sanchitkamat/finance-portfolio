@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finance portfolio</title>
+<title>Sanchit Kamat: finance portfolio</title><link rel="stylesheet" href="assets/site.css">
 <style>
-body{margin:0;background:#fff;color:#000;font:15px/1.5 Arial,Helvetica,sans-serif}
-main{max-width:900px;margin:0 auto;padding:40px 24px}
-h1{font:400 44px/1.1 'Times New Roman',Times,serif;margin:0 0 8px}
-h2{font:400 26px/1.2 'Times New Roman',Times,serif;margin:0 0 6px}
-.sub{color:#444;margin:0 0 28px}
-.p{border:1px solid #000;padding:18px 20px;margin-bottom:16px}
-.p p{margin:4px 0 10px}
-a{color:#000}
-.links a{margin-right:18px}
-footer{color:#444;font-size:13px;margin-top:28px}
-</style></head><body><main>
-<h1>Finance portfolio</h1>
-<p class="sub">Three projects on options markets, equity research and company valuation, built while preparing for investment banking and private equity recruiting. Market data as of the 18 Dec 2026 close.</p>
-<div class="p"><h2>1. SPY implied volatility surface</h2>
-<p>A rotatable 3D surface showing how much movement the options market prices in for the S&amp;P 500, by strike and expiry, with the volatility smile and term structure.</p>
-<p class="links"><a href="01-spy-volatility-surface/">Open dashboard</a></p></div>
-<div class="p"><h2>2. NVIDIA vs AMD equity research</h2>
-<p>Side-by-side growth, margins, cash flow, valuation and moat for two chip makers, built from SEC earnings releases.</p>
-<p class="links"><a href="02-nvidia-vs-amd/">Open dashboard</a></p></div>
-<div class="p"><h2>3. Chipotle (CMG) 3-statement model and DCF</h2>
-<p>Linked income statement, balance sheet and cash flow forecast to 2035, valued with a discounted cash flow. Value per share $32.01 vs a $35.73 share price.</p>
-<p class="links"><a href="03-chipotle-dcf/">Open model in browser</a><a href="03-chipotle-dcf/CMG_DCF_Model.xlsx" download>Download .xlsx</a></p></div>
-<footer>Student research, not investment advice. Source code: <a href="https://github.com/sanchitkamat/finance-portfolio">github.com/sanchitkamat/finance-portfolio</a></footer>
-</main></body></html>
+article{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule);padding:24px 0 26px}
+article:first-of-type{border-top:2px solid var(--navy)}
+article p{margin:4px 0 12px;max-width:40em}.links{display:flex;flex-wrap:wrap;gap:4px 22px}
+dl{margin:4px 0 0;font-size:14px}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding:6px 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header style="padding-top:26px"><h1>Finance portfolio</h1>
+<p class="lede">Four projects by Sanchit Kamat, built while preparing for investment banking and private equity recruiting. Each one opens in the browser.</p>
+<p class="meta">Market data at the 18 December 2026 close. Company figures come from SEC and HKEX filings.</p></header>
+<main>
+<article><div><h2>ESR Group: take-private LBO</h2>
+<p>A sponsor group took this Asian logistics manager private in 2025 at HK$13.00 a share. The model rebuilds the deal from the filings and asks whether the buyers make money. On my base case they don't.</p>
+<div class="links"><a href="04-esr-take-private/">Open the model</a><a href="04-esr-take-private/ESR_IC_Memo.docx" download>Investment memo (Word)</a><a href="04-esr-take-private/ESR_1821_TakePrivate_LBO.xlsx" download>Excel file</a></div></div>
+<dl><div><dt>Base case return</dt><dd>0.81x, (4.6%) IRR</dd></div><div><dt>Upside case</dt><dd>1.89x, 15.1% IRR</dd></div><div><dt>Break-even exit multiple</dt><dd>23.0x</dd></div></dl></article>
+<article><div><h2>Chipotle: three-statement model and DCF</h2>
+<p>Linked income statement, balance sheet and cash flow to 2035, built up from restaurants and sales per restaurant. It also runs backwards from the share price to show how much growth investors are already paying for.</p>
+<div class="links"><a href="03-chipotle-dcf/">Open the model</a><a href="03-chipotle-dcf/CMG_DCF_Model.xlsx" download>Excel file</a></div></div>
+<dl><div><dt>Value per share, perpetuity</dt><dd>$32.01</dd></div><div><dt>Value per share, 15x exit</dt><dd>$43.31</dd></div><div><dt>Share price</dt><dd>$35.73</dd></div><div><dt>Growth the price implies</dt><dd>4.2% forever</dd></div></dl></article>
+<article><div><h2>NVIDIA vs AMD: equity research</h2>
+<p>Two chip makers whose fiscal years end eleven months apart, put on the same twelve-month basis. NVIDIA earns more, grows faster and costs less per dollar of profit. The work is in explaining why.</p>
+<div class="links"><a href="02-nvidia-vs-amd/">Open the dashboard</a></div></div>
+<dl><div><dt>Operating margin</dt><dd>66.1% vs 17.7%</dd></div><div><dt>Trailing P/E</dt><dd>15.2x vs 111.2x</dd></div><div><dt>Free cash flow</dt><dd>$148.7bn vs $6.8bn</dd></div></dl></article>
+<article><div><h2>SPY: implied volatility surface</h2>
+<p>How much movement the options market is pricing into the S&amp;P 500, by strike and by date. Observed and modelled points are marked apart.</p>
+<div class="links"><a href="01-spy-volatility-surface/">Open the dashboard</a></div></div>
+<dl><div><dt>27-day downside skew</dt><dd>+11.5 points</dd></div><div><dt>Volatility, 9 to 180 days</dt><dd>11.4% to 18.2%</dd></div><div><dt>VIX close</dt><dd>17.39</dd></div></dl></article>
+</main>
+<footer>Student research, not investment advice. Files: <a href="https://github.com/sanchitkamat/finance-portfolio">github.com/sanchitkamat/finance-portfolio</a></footer>
+</body></html>

@@ -1,16 +1,19 @@
 # SPY implied volatility surface
 
-**[Open the live dashboard](https://sanchitkamat.github.io/finance-portfolio/01-spy-volatility-surface/)**
+**[Open the dashboard](https://sanchitkamat.github.io/finance-portfolio/01-spy-volatility-surface/)**
 
-A rotatable 3D picture of implied volatility for SPY options: how expensive "market insurance" is at each strike (x-axis) and expiry (y-axis). Includes the volatility smile, the at-the-money term structure, a data table and a method section.
+A 3D view of implied volatility for SPY options by strike and expiry, with the smile, the at-the-money term structure, the method and the full data table.
+
+## What it shows
+1. Protection against a fall is expensive. With 27 days to go, volatility is about 26% at 10% below the market and 14.7% at the money, a gap of 11.5 points (modelled).
+2. Volatility rises with time, from 11.4% at 9 days to 18.2% at 180 days (observed).
+3. The market was fairly calm. 14.7% a year works out to a typical daily move of about 0.93%. The VIX closed at 17.39, below its 19.4 average since 1990, three days after closing at 25.40.
 
 ## Data
-- Source: Massive (formerly Polygon) delayed SPY option values, snapshot at the close on Fri 18 Dec 2026, spot $727.39.
-- Observed: at-the-money IV for 20 expiries, plus 24 out-of-the-money strikes ($716 to $739) for the 15 Jan 2027 expiry.
-- Modelled: points further from spot extend the measured skew slope, flattened for longer dates with a square-root-of-time rule. Every modelled point is labelled as such on the page.
+- Option values: Massive (formerly Polygon), delayed, 18 December 2026 close, SPY at $727.39.
+- VIX: Cboe daily history.
+- Observed: at-the-money volatility for 20 expiries, plus 24 strikes ($716 to $739) for the 15 January 2027 expiry.
+- Modelled: everything further from the current price. It extends the observed slope and flattens it for longer dates with a square-root-of-time rule. The page marks modelled and observed points in different colours.
 
-## Findings
-1. Crash protection is expensive: 30-day IV is about 26% at 10% below spot vs 14.7% at the money (+11.5 points, modelled).
-2. Volatility rises with time: at-the-money IV goes from 11.4% (9 days) to 18.2% (180 days).
-3. The market is calm: 14.7% 30-day IV implies a typical daily move of about 0.9%.
-
+## Checks
+The grid has no calendar arbitrage and no butterfly arbitrage across all 20 expiries.

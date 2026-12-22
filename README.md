@@ -1,21 +1,25 @@
 # Finance portfolio
 
-Three projects I put together while preparing for investment banking and private equity recruiting. Each one opens in the browser, no download needed.
+Four projects I put together while preparing for investment banking and private equity recruiting. Each one opens in the browser, no download needed.
 
 **Start here:** [sanchitkamat.github.io/finance-portfolio](https://sanchitkamat.github.io/finance-portfolio/)
 
-### 1. SPY implied volatility surface
-Options prices carry a hidden number, implied volatility, that tells you how big a move the market is bracing for. I pulled it for 20 SPY expiry dates and plotted it as a 3D surface. Puts 10% below the market cost about 11.5 volatility points more than at-the-money options. Short-dated volatility is lower than long-dated.
-[Open the dashboard](https://sanchitkamat.github.io/finance-portfolio/01-spy-volatility-surface/) · [Folder](01-spy-volatility-surface)
+### ESR Group: take-private LBO
+In 2025 a sponsor group took ESR, a Hong Kong-listed logistics property manager, private at HK$13.00 a share. I rebuilt the deal from the filings and asked whether the buyers make money. On my base case they get back 0.81x. They need to sell the fee business at 23.0x EBITDA to break even, and listed peers trade at a median of 19.2x.
+[Open the model](https://sanchitkamat.github.io/finance-portfolio/04-esr-take-private/) · [Investment memo](04-esr-take-private/ESR_IC_Memo.docx) · [Folder](04-esr-take-private)
 
-### 2. NVIDIA vs AMD
-A side-by-side look at the two chip makers, built from their SEC earnings releases. Their fiscal years end eleven months apart, so I compared the last twelve months instead. NVIDIA had a 66% operating margin against AMD's 18% and traded at 15x earnings against 111x (18 Dec 2026).
+### Chipotle: three-statement model and DCF
+A linked income statement, balance sheet and cash flow forecast to 2035. The perpetuity method gives $32.01 a share and a 15x exit multiple gives $43.31, against a $35.73 price. Run backwards, that price assumes 4.2% growth forever.
+[Open the model](https://sanchitkamat.github.io/finance-portfolio/03-chipotle-dcf/) · [Excel file](03-chipotle-dcf/CMG_DCF_Model.xlsx) · [Folder](03-chipotle-dcf)
+
+### NVIDIA vs AMD: equity research
+Their fiscal years end eleven months apart, so I compared the last twelve months instead. NVIDIA had a 66% operating margin against AMD's 18%, and traded at 15x earnings against 111x.
 [Open the dashboard](https://sanchitkamat.github.io/finance-portfolio/02-nvidia-vs-amd/) · [Folder](02-nvidia-vs-amd)
 
-### 3. Chipotle three-statement model and DCF
-A linked income statement, balance sheet and cash flow forecast to 2035, valued with a discounted cash flow. Base case is $32.01 a share against a $35.73 price. A 15x exit multiple gives $43.31.
-[Open the model in the browser](https://sanchitkamat.github.io/finance-portfolio/03-chipotle-dcf/) · [Download the Excel file](03-chipotle-dcf/CMG_DCF_Model.xlsx) · [Folder](03-chipotle-dcf)
+### SPY: implied volatility surface
+Option prices show how big a move the market is bracing for. I plotted that for 20 SPY expiry dates. Options 10% below the market cost about 11.5 volatility points more than at-the-money ones, and long-dated volatility is higher than short-dated.
+[Open the dashboard](https://sanchitkamat.github.io/finance-portfolio/01-spy-volatility-surface/) · [Folder](01-spy-volatility-surface)
 
 ---
 
-Market data is from the 18 December 2026 close. Company figures come from SEC filings, and each folder lists its sources. This is student work, not investment advice.
+Market data is from the 18 December 2026 close unless a page says otherwise. Company figures come from SEC and HKEX filings, and each folder lists its sources. This is student work, not investment advice.

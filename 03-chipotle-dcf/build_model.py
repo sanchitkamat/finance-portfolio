@@ -3,6 +3,7 @@ All historicals come from SEC EDGAR (10-K FY2025, 10-K FY2024, 10-Q Q3 2026).
 Every model cell is a formula; hardcodes live only on Source_Data and as blue inputs on Drivers / WACC / DCF.
 """
 import sys
+from datetime import datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, Border, Side
 from openpyxl.comments import Comment
@@ -10,7 +11,7 @@ from openpyxl.utils import get_column_letter
 
 OUT = sys.argv[1]
 
-BLUE, BLACK, GREEN = "0000FF", "000000", "008000"
+BLUE, BLACK, GREEN, NAVY = "0000FF", "000000", "008000", "1B365D"
 SANS, SERIF = "Arial", "Times New Roman"
 F_MM = '#,##0.0_);(#,##0.0);"–"_)'
 F_INT = '#,##0_);(#,##0);"–"_)'
@@ -21,14 +22,14 @@ F_PS = '$#,##0.00_);($#,##0.00);"–"_)'
 F_X = '0.0"x"'
 F_DAYS = '0.0'
 F_DOL = '$#,##0.00'
-thin = Side(style="thin", color="000000")
+thin = Side(style="thin", color=NAVY)
 hair = Side(style="hair", color="808080")
 
 URL_10K25 = "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm"
 URL_10K24 = "https://www.sec.gov/Archives/edgar/data/1058090/000105809025000014/cmg-20241231.htm"
 URL_10Q = "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm"
 URL_XBRL = "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058090.json"
-URL_PX = "https://en.cryptonomist.ch/2026/12/19/cmg-chipotle-stock-analysis-3573-close/"
+URL_PX = "https://www.quiverquant.com/stock/CMG/historical-prices/"
 URL_RF = "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026"
 URL_BETA = "https://stockanalysis.com/stocks/cmg/statistics/"
 URL_ERP = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histimpl.html"
@@ -45,7 +46,8 @@ wb = Workbook()
 wb.remove(wb.active)
 
 
-def font(color=BLACK, bold=False, italic=False, name=SANS, size=10, underline=None):
+def font(color=None, bold=False, italic=False, name=SANS, size=10, underline=None):
+    color = color or (NAVY if name == SERIF else BLACK)
     return Font(name=name, size=size, color=color, bold=bold, italic=italic, underline=underline)
 
 
@@ -1076,7 +1078,7 @@ ws[f"A{rr['ufcf']}"].comment = Comment("Stock-based compensation is NOT added ba
 
 F, L = COL[2027], COL[2035]
 inp = {
-    "val_date": (__import__("datetime").datetime(2026, 12, 31), "mmm d, yyyy"),
+    "val_date": (datetime(2026, 12, 31), "mmm d, yyyy"),
     "wacc": (f"={ref(WC, 'wacc', 'C')}", F_PCT2),
     "g": (0.03, F_PCT2),
     "midyear": (1, "0"),
@@ -1183,6 +1185,34 @@ for i, wst in enumerate(wsteps):
              f"+{ref(IS, 'ebitda', L, absolute=True)}*{mc}/(1+{wc})^${L}${rr['t']}"
              f"+$C${rr['cash']}-$C${rr['debt']})/$C${rr['dilsh']}")
         put(ws, f"{gcols[j]}{r}", f, F_PS)
+# Reverse DCF: what the share price already assumes. Solves the quadratic
+# NOPAT*(1+g)*(1-g/RONIC) = TV*(WACC-g) for g, holding every other input fixed.
+s2 = hr2 + 8
+ws[f"A{s2}"] = "REVERSE DCF: WHAT THE SHARE PRICE ALREADY ASSUMES"
+ws[f"A{s2}"].font = font(name=SERIF, bold=True, size=11)
+RV = {k: s2 + 1 + i for i, k in enumerate(("ev", "tv", "g", "chk", "mult"))}
+nt, w_, ro = f"{L}{rr['nopat']}", f"C{rr['wacc']}", f"C{rr['ronic']}"
+qb = f"({nt}*(1-1/{ro})+C{RV['tv']})"
+rev = [
+    ("ev", "Enterprise value at the current share price", f"=C{rr['cur']}*C{rr['dilsh']}-C{rr['cash']}+C{rr['debt']}", F_MM,
+     "Price x diluted shares, less cash, plus debt."),
+    ("tv", "Terminal value at end of 2035E needed to support it", f"=(C{RV['ev']}-C{rr['sum_pv']})*(1+{w_})^{L}{rr['t']}", F_MM,
+     "The part of the price not covered by 2027E-2035E cash flows, grown forward nine years at the WACC."),
+    ("g", "Implied perpetual growth rate", f"=({qb}-SQRT({qb}^2+4*{nt}/{ro}*({nt}-C{RV['tv']}*{w_})))/(2*{nt}/{ro})", F_PCT2,
+     "The growth rate that makes the perpetuity method equal today's price."),
+    ("chk", "   Check: value per share at that growth rate",
+     f"=(C{rr['sum_pv']}+{nt}*(1+C{RV['g']})*(1-C{RV['g']}/{ro})/({w_}-C{RV['g']})/(1+{w_})^{L}{rr['t']}+C{rr['cash']}-C{rr['debt']})/C{rr['dilsh']}", F_PS,
+     "Must equal the current share price."),
+    ("mult", "Implied exit EV / EBITDA multiple", f"=C{RV['tv']}/{isr('ebitda', 2035)}", F_X,
+     "The 2035E multiple that gives the same answer."),
+]
+for k, lab, v, f, note in rev:
+    r = RV[k]
+    ws[f"A{r}"] = lab
+    ws[f"A{r}"].font = font(bold=k == "g", italic=lab.startswith("   "))
+    put(ws, f"C{r}", v, f, bold=k == "g")
+    ws[f"D{r}"] = note
+    ws[f"D{r}"].font = font(size=9, italic=True, color="595959")
 ws.column_dimensions["D"].width = 11
 ws.freeze_panes = "C6"
 
@@ -1232,7 +1262,7 @@ ws[f"B{r}"].font = font(name=SERIF, bold=True, size=12)
 ws[f"B{r}"].border = Border(bottom=thin)
 ws[f"C{r}"].border = Border(bottom=thin)
 flow = [
-    ("Walkthrough", "Start here: every calculation explained step by step in plain English, with live numbers, plus likely interview questions."),
+    ("Walkthrough", "Start here: every calculation explained step by step in plain English, with live numbers."),
     ("Source_Data", "Raw 10-K / 10-Q numbers in $ thousands, typed once, with the XBRL tag and filing link for each. Market inputs too."),
     ("Drivers", "Every forecast assumption: restaurant openings, sales per restaurant, cost %, capex, working capital."),
     ("Income_Statement", "Revenue down to net income and EPS. History links to Source_Data; forecast links to Drivers."),
@@ -1299,7 +1329,6 @@ for i, (lab, u) in enumerate(srcs):
     ws[f"D{rr2}"].hyperlink = u
     ws[f"D{rr2}"].font = font(size=9, underline="single", color=BLACK)
 
-# ---- inserted into build_model.py before the final save loop ----
 # ===========================================================================
 # Walkthrough sheet: every calculation explained step by step, with live numbers
 # ===========================================================================
@@ -1566,30 +1595,12 @@ row("10.5", "Cross-check with an exit multiple",
     "Instead of 'grows forever', assume someone buys the company in 2035 at 15x its EBITDA. Bankers show both methods because each has blind spots.",
     None, f"={dcfc('px_em')}", PS, "DCF")
 row("10.6", "Sensitivity tables",
-    "The answer depends heavily on WACC and growth, so the DCF sheet shows the share price for a grid of values. In an interview, quote a range, not one number.",
+    "The answer depends heavily on WACC and growth, so the DCF sheet shows the share price for a grid of values. Read the output as a range, not one number.",
     None, None, None, "DCF")
 
-sec("LIKELY INTERVIEW QUESTIONS (answers based on this model)")
-qa = [
-    ("Walk me through a DCF.",
-     "Forecast unlevered free cash flow for 5-10 years, calculate a terminal value with either perpetuity growth or an exit multiple, discount both to today at the WACC to get enterprise value, then add cash and subtract debt to get equity value, and divide by diluted shares."),
-    ("How do the three statements link?",
-     "Net income flows to the top of the cash flow statement and into retained earnings. Non-cash items and working capital changes adjust it to cash from operations. Ending cash from the cash flow becomes balance sheet cash, and capex and D&A move PP&E."),
-    ("If depreciation goes up by $10, what happens?",
-     "Income statement: pre-tax income falls $10, tax falls $2.50 at 25%, net income falls $7.50. Cash flow: net income -7.50 plus D&A +10 = cash up $2.50. Balance sheet: cash +2.50, PP&E -10, so assets -7.50; retained earnings -7.50. It balances."),
-    ("Why unlevered free cash flow?",
-     "It is the cash available to all investors before any interest, so it values the whole business regardless of financing. That is why we discount at the WACC and then adjust for cash and debt."),
-    ("How did you forecast revenue?",
-     "Bottom-up: number of restaurants (openings minus closures, based on management guidance of 350-370 openings in 2026) times sales per restaurant, growing about 2.5% a year."),
-    ("Why aren't leases treated as debt?",
-     "Rent is already an operating cost inside EBIT. Subtracting lease liabilities as debt as well would count the same cost twice. You can do it the other way, but then you must add rent back to EBITDA."),
-    ("What is the biggest risk in your valuation?",
-     "The terminal value is about two-thirds of the total, so WACC and long-term growth drive the answer. Unit growth and margins are the main operating risks."),
-    ("Is Chipotle a buy?",
-     "On my base case it is worth about $32 vs. a $35.73 price, so it looks slightly overvalued. The market is pricing in faster growth or higher margins than I assume. With an exit multiple it looks undervalued, so the honest answer is roughly fairly valued."),
-]
-for i, (q, a) in enumerate(qa, 1):
-    row(f"Q{i}", q, a, None, None, None, None)
+row("10.7", "Work backwards from the share price",
+    "Turn the question around: keep every assumption, then solve for the long-run growth rate that makes the model equal today's share price. If that rate looks too high for a company growing forever, the stock looks expensive.",
+    None, f"='{DCF}'!C{RV['g']}", PCT1, "DCF")
 
 ws = wb.create_sheet("Walkthrough", 1)
 ws.sheet_view.showGridLines = False
@@ -1649,7 +1660,7 @@ def box(ws, r1, r2, c1, c2):
         for cc in range(c1, c2 + 1):
             cell = ws.cell(row=rr_, column=cc)
             old = cell.border
-            keep = lambda s: s if (s is not None and s.style in ("thin", "double", "medium")) and s.color is not None and getattr(s.color, "rgb", "") in ("FF000000", "00000000") else None
+            keep = lambda s: s if (s is not None and s.style in ("thin", "double", "medium")) and s.color is not None and getattr(s.color, "rgb", "") in ("001B365D", "FF1B365D") else None
             top = thin if rr_ == r1 else (keep(old.top) or grey)
             bottom = thin if rr_ == r2 else (keep(old.bottom) or grey)
             left = thin if cc == c1 else grey
@@ -1675,9 +1686,10 @@ s_ = wb[WC]
 box(s_, 5, max(R[WC].values()), 1, 4)
 s_ = wb[DCF]
 box(s_, 5, R[DCF]["pv"], 1, ncol)
-box(s_, R[DCF]["h_inp"], R[DCF]["px_em"], 1, 4)
+box(s_, R[DCF]["h_inp"], R[DCF]["px_em"], 1, 3)
 box(s_, hr, hr + 5, 2, 7)
 box(s_, hr2, hr2 + 5, 2, 7)
+box(s_, s2, RV["mult"], 1, 3)
 s_ = wb["Walkthrough"]
 box(s_, WT_FIRST, WT_LAST, 1, 6)
 s_ = wb["Cover"]
@@ -1690,5 +1702,7 @@ for s in wb.worksheets:
     s.page_setup.fitToWidth = 1
     s.page_setup.fitToHeight = 0
     s.sheet_properties.pageSetUpPr.fitToPage = True
+wb.properties.creator = wb.properties.lastModifiedBy = "Sanchit Kamat"
+wb.properties.title = "Chipotle (CMG): three-statement model and DCF"
 wb.save(OUT)
 print("saved", OUT)

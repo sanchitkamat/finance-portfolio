@@ -1,213 +1,110 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NVIDIA vs AMD: student equity research</title>
+<title>NVIDIA vs AMD: equity research</title><link rel="stylesheet" href="../assets/site.css">
 <style>
-:root{--cds-font-size-title:34px;--cds-font-size-heading:20px;--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-gap-xs:6px;--cds-gap-sm:10px;--cds-gap-md:16px;--cds-pad-lg:16px;--cds-radius:0px}
-body{margin:0;background:#fff;color:#000;font:14px/1.45 Arial,Helvetica,sans-serif}
-.nv{max-width:1150px;margin:0 auto;padding:20px!important}
-.nv h1{font-family:'Times New Roman',Times,serif!important;font-weight:400!important}
-.nv h2{font-family:'Times New Roman',Times,serif;font-weight:400!important;font-size:22px!important}
-.nv .big{font-family:'Times New Roman',Times,serif;font-size:26px!important;font-weight:400!important}
-.nv .data-note{font-size:12px;color:#444;margin-top:24px;border-top:1px solid #000;padding-top:8px}
-</style>
+.pairfig{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline}
+.pairfig em{font-style:normal;font-size:13.5px;color:var(--ink)}
+.chart{position:relative}.chart svg{display:block;overflow:visible}.chart text{font:12.5px Arial,Helvetica,sans-serif;fill:var(--ink)}
+.chart .domain{stroke:var(--rule)}.chart .tick line{stroke:#dfe4e9}.chart .tick text{fill:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.two ul{padding-left:18px;margin:6px 0 0}.two li{margin-bottom:5px}
+.head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+#tabs{margin:0 0 22px}[role=tabpanel]>.block:first-child{border-top:0;padding-top:0}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:18px}}
+</style></head><body>
+<nav class="top"><a href="../">Finance portfolio</a><a href="https://github.com/sanchitkamat/finance-portfolio/tree/main/02-nvidia-vs-amd">Files on GitHub</a></nav>
+<header><h1>NVIDIA vs AMD</h1>
+<p class="lede">NVIDIA is the stronger business and the cheaper stock on today's profit. AMD's price only makes sense if its profit grows several times over.</p>
+<p class="meta">Last twelve months to 25 October 2026 (NVIDIA) and 26 September 2026 (AMD), from SEC earnings releases. Prices at the 18 December 2026 close.</p></header>
+<main>
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<div role="tabpanel" id="overview">
+<div class="figs" id="kpis"></div>
+<section class="block"><h2>Verdict</h2><div class="scroll"><table class="t"><thead><tr><th>Question</th><th>Answer</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Better business</td><td>NVIDIA</td><td>Keeps 75 cents of each sales dollar after production costs. AMD keeps 54.</td></tr>
+<tr><td>Faster growth</td><td>NVIDIA</td><td>Nine-month revenue up 98.7%, against 44.3%</td></tr>
+<tr><td>More profitable</td><td>NVIDIA</td><td>66.1% operating margin, against 17.7%</td></tr>
+<tr><td>Stronger balance sheet</td><td>NVIDIA</td><td>$21.1bn net cash against $8.7bn, and 22x the free cash flow</td></tr>
+<tr><td>Cheaper on current profit</td><td>NVIDIA</td><td>15.2x trailing earnings, against 111.2x</td></tr>
+<tr><td>Bigger valuation risk</td><td>AMD</td><td>The price needs years of fast profit growth, and Q3 free cash flow fell 64%</td></tr>
+</tbody></table></div>
+<p class="note">The case against this view: a P/E of 15 on a company growing this fast means investors doubt the profit will last. If data center spending falls, NVIDIA's earnings fall with it and the stock was never cheap.</p></section>
+<section class="block"><h2>Where the money comes from</h2><p class="note" style="margin:0 0 10px">Share of revenue in the latest quarter. NVIDIA is close to a single-product company, and that is its largest risk.</p><div class="chart" id="seg"></div></section>
+</div>
+
+<div role="tabpanel" id="financials" hidden>
+<section class="block"><div class="head"><h2>Three-year trend</h2><label>Metric <select id="pick"><option value="revenue">Revenue (USD bn)</option><option value="gross_margin">Gross margin (%)</option><option value="operating_margin">Operating margin (%)</option><option value="net_income">Net income (USD bn)</option><option value="free_cash_flow">Free cash flow (USD bn)</option></select></label></div>
+<div class="key"><span><i style="background:var(--blue)"></i>NVIDIA</span><span><i style="background:var(--red)"></i>AMD</span></div>
+<div class="chart" id="trend"></div><p class="note">Two fiscal years, then the last twelve months. Fiscal years end on different dates, so bars line up by position and not by calendar.</p></section>
+<section class="block"><h2>Last twelve months</h2><div class="scroll"><table class="t" id="ttm"></table></div><p class="note">Source numbers refer to the Sources tab.</p></section>
+</div>
+
+<div role="tabpanel" id="valuation" hidden>
+<section class="block"><h2>What investors pay</h2><div class="scroll"><table class="t" id="val"></table></div></section>
+<section class="block"><h2>What the prices assume</h2><div class="scroll"><table class="t"><thead><tr><th>Question</th><th class="n">NVIDIA</th><th class="n">AMD</th><th>Working</th></tr></thead><tbody>
+<tr><td>Profit growth analysts expect next year</td><td class="n">1.6x</td><td class="n">3.3x</td><td>Trailing P/E divided by forward P/E</td></tr>
+<tr><td>Profit growth needed to reach NVIDIA's trailing P/E at today's price</td><td class="n">n/a</td><td class="n">7.3x</td><td>111.2 divided by 15.2</td></tr>
+</tbody></table></div>
+<p class="note">AMD looks expensive partly because its profit is small today. Even if analysts are right and it triples, AMD would trade at 34x against about 10x for NVIDIA. Trailing P/E uses reported profit while analyst forecasts often exclude some costs, so treat the first row as a rough guide.</p></section>
+</div>
+
+<div role="tabpanel" id="moat" hidden>
+<section class="block"><h2>Competitive position, scored 1 to 5</h2>
+<div class="key"><span><i style="background:var(--blue)"></i>NVIDIA, 27 of 30</span><span><i style="background:var(--red)"></i>AMD, 20 of 30</span></div>
+<div class="chart" id="moatc"></div><p class="note">The scores are my judgement. Points marked general knowledge do not come from the filings.</p></section>
+<section class="block"><div class="scroll"><table class="t" id="moatt"></table></div></section>
+<section class="block two"><div><h2>NVIDIA risks</h2><ul><li>Data center is 92.9% of quarterly revenue</li><li>Q4 gross margin guided to 71&ndash;72%, down from 74.8%</li><li>Q3 operating cash flow of $48.3bn, against net income of $65.3bn</li><li>Long-term debt rose from $8.5bn to $32.4bn in nine months</li></ul></div>
+<div><h2>AMD risks</h2><ul><li>A P/E of 111 leaves little room for a miss</li><li>Q3 free cash flow of $0.55bn, against $1.53bn a year earlier</li><li>Q3 capital expenditure of $648m, against $258m a year earlier</li><li>NVIDIA spends 2.6x as much on R&amp;D</li></ul></div></section>
+</div>
+
+<div role="tabpanel" id="sources" hidden>
+<section class="block two"><div><h2>Sources</h2><ul style="list-style:none;padding:0">
+<li>[1] NVIDIA Q3 FY2027 results, SEC 8-K, 17 November 2026</li><li>[2] NVIDIA Q4 and FY2026 results, SEC 8-K, 25 February 2026</li><li>[3] AMD Q3 2026 results, SEC 8-K, 3 November 2026</li><li>[4] AMD Q4 and FY2025 results, SEC 8-K, 3 February 2026</li><li>[5][6] StockAnalysis statistics pages for NVDA and AMD, 18 December 2026 close</li></ul>
+<p>Data files: <a href="data/ttm.csv">last twelve months</a>, <a href="data/valuation.csv">valuation</a>, <a href="data/trend.csv">trend</a>, <a href="data/segments.csv">segments</a>, <a href="data/moat.csv">scores</a></p></div>
+<div><h2>Method</h2><ul><li>Last twelve months = latest full year + this year's nine months &minus; last year's nine months</li><li>Growth = this period &divide; same period a year earlier &minus; 1</li><li>Margin = profit line &divide; revenue</li><li>Free cash flow = operating cash flow &minus; capital expenditure</li><li>Net cash = cash + short-term debt securities &minus; total debt</li><li>Every figure was checked against its source document on 21 December 2026</li></ul></div></section>
+</div>
+</main>
+<footer>Student research, not investment advice.</footer>
 <script src="../assets/d3.min.js"></script>
 <script>
-window.NV_DATA={"ttm": [{"metric": "Revenue", "unit": "USD bn", "nvda": "361.8", "amd": "45.4", "source": "[1][2][3][4]", "formula": "FY + 9M current - 9M prior"}, {"metric": "Revenue growth (9M YoY)", "unit": "%", "nvda": "98.7", "amd": "44.3", "source": "[1][3]", "formula": "9M current / 9M prior - 1"}, {"metric": "Gross margin", "unit": "%", "nvda": "74.9", "amd": "53.7", "source": "calc", "formula": "Gross profit / revenue"}, {"metric": "Operating income", "unit": "USD bn", "nvda": "239.1", "amd": "8.1", "source": "[1][2][3][4]", "formula": "TTM"}, {"metric": "Operating margin", "unit": "%", "nvda": "66.1", "amd": "17.7", "source": "calc", "formula": "Operating income / revenue"}, {"metric": "Net income", "unit": "USD bn", "nvda": "226.3", "amd": "7.6", "source": "[1][2][3][4]", "formula": "TTM"}, {"metric": "Operating cash flow", "unit": "USD bn", "nvda": "158.9", "amd": "8.8", "source": "[1][2][3][4]", "formula": "AMD continuing ops only"}, {"metric": "Capital expenditure", "unit": "USD bn", "nvda": "10.1", "amd": "2.1", "source": "[1][2][3][4]", "formula": "TTM"}, {"metric": "Free cash flow", "unit": "USD bn", "nvda": "148.7", "amd": "6.8", "source": "calc", "formula": "Operating cash flow - capex"}, {"metric": "R&D", "unit": "USD bn", "nvda": "26.3", "amd": "10.1", "source": "[1][2][3][4]", "formula": "TTM"}, {"metric": "Cash and equivalents", "unit": "USD bn", "nvda": "29.1", "amd": "7.4", "source": "[1][3]", "formula": "Quarter end"}, {"metric": "Total debt", "unit": "USD bn", "nvda": "32.4", "amd": "7.1", "source": "[1][3]", "formula": "Quarter end"}, {"metric": "Net cash", "unit": "USD bn", "nvda": "21.1", "amd": "8.7", "source": "calc", "formula": "Cash + marketable debt securities / ST investments - debt"}], "valuation": [{"metric": "Share price (USD)", "nvda": "141.22", "amd": "512.84", "meaning": "Price alone says nothing about cheap or expensive"}, {"metric": "Market cap (USD bn)", "nvda": "3400", "amd": "849.4", "meaning": "What the whole company is worth on the stock market"}, {"metric": "Enterprise value (USD bn)", "nvda": "3360", "amd": "842.9", "meaning": "Market cap plus debt minus cash"}, {"metric": "P/E TTM (x)", "nvda": "15.2", "amd": "111.2", "meaning": "Dollars paid for each $1 of yearly profit"}, {"metric": "Forward P/E (x; analyst estimate)", "nvda": "9.8", "amd": "34.0", "meaning": "Same but using next year's expected profit"}, {"metric": "EV/Sales TTM (x)", "nvda": "9.3", "amd": "18.6", "meaning": "Company value per $1 of yearly sales"}, {"metric": "EV/EBITDA (x)", "nvda": "13.8", "amd": "75.6", "meaning": "Company value per $1 of operating cash-like profit"}, {"metric": "FCF yield (%)", "nvda": "4.4", "amd": "0.8", "meaning": "Free cash flow as a share of market cap"}], "trend": [{"company": "NVIDIA", "period": "FY25 (Jan 26 2025)", "order": "1", "revenue": "130.5", "gross_margin": "75.0", "operating_margin": "62.4", "net_income": "72.9", "free_cash_flow": "60.9"}, {"company": "NVIDIA", "period": "FY26 (Jan 25 2026)", "order": "2", "revenue": "215.9", "gross_margin": "71.1", "operating_margin": "60.4", "net_income": "120.1", "free_cash_flow": "96.7"}, {"company": "NVIDIA", "period": "TTM to Oct 25 2026", "order": "3", "revenue": "361.8", "gross_margin": "74.9", "operating_margin": "66.1", "net_income": "226.3", "free_cash_flow": "148.7"}, {"company": "AMD", "period": "FY24 (Dec 28 2024)", "order": "1", "revenue": "25.8", "gross_margin": "49.4", "operating_margin": "7.4", "net_income": "1.6", "free_cash_flow": "2.4"}, {"company": "AMD", "period": "FY25 (Dec 27 2025)", "order": "2", "revenue": "34.6", "gross_margin": "49.5", "operating_margin": "10.7", "net_income": "4.3", "free_cash_flow": "5.5"}, {"company": "AMD", "period": "TTM to Sep 26 2026", "order": "3", "revenue": "45.4", "gross_margin": "53.7", "operating_margin": "17.7", "net_income": "7.6", "free_cash_flow": "6.8"}], "segments": [{"company": "NVIDIA", "segment": "Data Center", "revenue_bn": "107.6", "share_pct": "92.9"}, {"company": "NVIDIA", "segment": "Edge Computing", "revenue_bn": "8.2", "share_pct": "7.1"}, {"company": "AMD", "segment": "Data Center", "revenue_bn": "8.546", "share_pct": "63.9"}, {"company": "AMD", "segment": "Client", "revenue_bn": "2.949", "share_pct": "22.0"}, {"company": "AMD", "segment": "Embedded", "revenue_bn": "1.109", "share_pct": "8.3"}, {"company": "AMD", "segment": "Gaming", "revenue_bn": "0.773", "share_pct": "5.8"}], "moat": [{"factor": "Technology", "nvda": "5", "amd": "4", "nvda_why": "74.9% gross margin; 93% data center mix", "amd_why": "Data center now 64% of revenue"}, {"factor": "Software/ecosystem", "nvda": "5", "amd": "3", "nvda_why": "CUDA developer base (general knowledge)", "amd_why": "ROCm still catching up (general knowledge)"}, {"factor": "Switching costs", "nvda": "5", "amd": "3", "nvda_why": "Code written for CUDA (general knowledge)", "amd_why": "x86 CPUs easy to swap in (general knowledge)"}, {"factor": "Pricing power", "nvda": "5", "amd": "3", "nvda_why": "Gross margin 21 points above AMD", "amd_why": "53.7% margin and rising"}, {"factor": "Scale/supply access", "nvda": "5", "amd": "3", "nvda_why": "$361.8B revenue; $10.1B capex", "amd_why": "Revenue one-eighth of NVIDIA's"}, {"factor": "Customer concentration (5 = low risk)", "nvda": "2", "amd": "4", "nvda_why": "93% of revenue from one segment", "amd_why": "Four segments"}]};
-window.dash={_f:{},data:(id)=>({status:'ok',data:NV_DATA[id]}),
- draw(name,fn){if(fn)this._f[name]=fn;const f=this._f[name];if(!f)return;document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>f(el));},
- setLink(n){history.replaceState(null,'','#'+n);Object.keys(this._f).forEach(k=>this.draw(k));}};
-</script>
-</head><body>
-<style>
-.nv{--color-fg:#000;--color-bg:#fff;--color-panel:#fff;--color-border-line:#000;--color-fg-muted:#444;--cds-text-secondary:#222;--cds-surface-popover:#fff;--cds-border:#000;--cds-shadow-popover:none;background:#fff;color:#000;padding:8px;font-family:Arial,Helvetica,sans-serif;color:var(--color-fg)}
-.nv h1{font-family:Arial,sans-serif;font-size:var(--cds-font-size-title);font-weight:500;margin:0 0 var(--cds-gap-xs)}
-.nv h2{font-size:var(--cds-font-size-heading);font-weight:500;margin:0 0 var(--cds-gap-sm)}
-.nv .sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md)}
-.nv .tabs{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;margin-bottom:var(--cds-gap-md)}
-.nv .tab{font:inherit;padding:6px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
-.nv .tab[aria-selected="true"]{background:var(--color-fg);color:var(--color-bg)}
-.nv .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
-.nv .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);margin-bottom:var(--cds-gap-md)}
-.nv .grid .card{margin:0}
-.nv .lbl{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
-.nv .row2{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-variant-numeric:tabular-nums}
-.nv .big{font-size:var(--cds-font-size-heading);font-weight:500}
-.nv table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-body)}
-.nv th,.nv td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
-.nv td.n,.nv th.n{text-align:right}
-.nv .scroll{overflow-x:auto}
-.nv .chart{position:relative;min-height:260px}
-.nv .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);padding:6px 8px;border-radius:6px;font-size:var(--cds-font-size-caption)}
-.nv .chart text{fill:#000;font-size:11px}.nv .chart rect{stroke:#000;stroke-width:1}.nv .chart .domain,.nv .chart .tick line{stroke:#000}.nv .tab{border-color:#000}.nv select{background-color:#fff;color:#000;border:1px solid #000}
-.nv .key{display:flex;gap:16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
-.nv .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
-.nv .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
-.nv ul{margin:0;padding-left:18px}
-.nv li{margin-bottom:4px}
-@media print{.nv section[hidden]{display:block!important}.nv .tabs{display:none}}
-</style>
-<div class="nv">
-<h1 id="title">NVIDIA vs AMD: student equity research</h1>
-<p class="sub">NVIDIA leads on profit, growth and price paid per dollar of earnings. AMD is growing fast but its share price already assumes a lot. Data from SEC filings and StockAnalysis, prices at the Dec 18, 2026 close.</p>
-<div class="tabs" role="tablist">
-<button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-<button class="tab" role="tab" data-tab="financials" aria-selected="false">Financials</button>
-<button class="tab" role="tab" data-tab="valuation" aria-selected="false">Valuation</button>
-<button class="tab" role="tab" data-tab="moat" aria-selected="false">Moat and risks</button>
-<button class="tab" role="tab" data-tab="sources" aria-selected="false">Sources and method</button>
-</div>
-
-<section id="overview">
-<div class="grid">
-<div class="card" id="k-rev" data-embeddable><div class="lbl">Revenue, last 12 months (USD bn)</div>
-<div class="row2"><span>NVIDIA</span><span class="big" data-draw="kpi" data-source="ttm" data-field="nvda" data-where="metric=Revenue">—</span></div>
-<div class="row2"><span>AMD</span><span class="big" data-draw="kpi" data-source="ttm" data-field="amd" data-where="metric=Revenue">—</span></div></div>
-<div class="card" id="k-gm"><div class="lbl">Gross margin (% of sales kept after making the product)</div>
-<div class="row2"><span>NVIDIA</span><span class="big" data-draw="kpi" data-source="ttm" data-field="nvda" data-where="metric=Gross margin">—</span></div>
-<div class="row2"><span>AMD</span><span class="big" data-draw="kpi" data-source="ttm" data-field="amd" data-where="metric=Gross margin">—</span></div></div>
-<div class="card" id="k-gr"><div class="lbl">Revenue growth, first 9 months vs a year earlier (%)</div>
-<div class="row2"><span>NVIDIA</span><span class="big" data-draw="kpi" data-source="ttm" data-field="nvda" data-where="metric=Revenue growth (9M YoY)">—</span></div>
-<div class="row2"><span>AMD</span><span class="big" data-draw="kpi" data-source="ttm" data-field="amd" data-where="metric=Revenue growth (9M YoY)">—</span></div></div>
-<div class="card" id="k-pe"><div class="lbl">P/E, trailing (dollars paid per $1 of profit)</div>
-<div class="row2"><span>NVIDIA</span><span class="big" data-draw="kpi" data-source="valuation" data-field="nvda" data-where="metric=P/E TTM (x)">—</span></div>
-<div class="row2"><span>AMD</span><span class="big" data-draw="kpi" data-source="valuation" data-field="amd" data-where="metric=P/E TTM (x)">—</span></div></div>
-</div>
-<div class="card" id="verdict">
-<h2>Verdict (student research, not investment advice)</h2>
-<table><thead><tr><th>Question</th><th>Winner</th><th>Why</th></tr></thead><tbody>
-<tr><td>Better business quality</td><td>NVIDIA</td><td>Keeps about 75 cents of each sales dollar after production costs, AMD about 54</td></tr>
-<tr><td>Faster growth</td><td>NVIDIA</td><td>9-month revenue up 98.7% vs 44.3%</td></tr>
-<tr><td>Better profitability</td><td>NVIDIA</td><td>66.1% operating margin vs 17.7%</td></tr>
-<tr><td>Stronger balance sheet</td><td>NVIDIA</td><td>More net cash and 22x the free cash flow</td></tr>
-<tr><td>Better value</td><td>NVIDIA</td><td>P/E 15.2 vs 111.2</td></tr>
-<tr><td>Bigger risk</td><td>AMD</td><td>Price needs years of fast profit growth; Q3 free cash flow fell 64%</td></tr>
-</tbody></table>
-</div>
-<div class="card" id="segments" data-embeddable>
-<h2>Where the money comes from (latest quarter)</h2>
-<div class="chart" data-draw="seg" data-source="segments"></div>
-<p class="note">NVIDIA quarter ended Oct 25, 2026. AMD quarter ended Sep 26, 2026. NVIDIA earns almost everything from data centers, which is its biggest concentration risk.</p>
-</div>
-</section>
-
-<section id="financials" hidden>
-<div class="card" id="trend" data-embeddable>
-<h2>Three-point trend</h2>
-<p class="note" style="margin-top:0">Pick a metric. Each company shows its last two fiscal years, then the latest 12 months. Their fiscal years end on different dates, so bars line up by position, not by calendar.</p>
-<select class="dash-select" id="trendpick" aria-label="Metric">
-<option value="revenue">Revenue (USD bn)</option>
-<option value="gross_margin">Gross margin (%)</option>
-<option value="operating_margin">Operating margin (%)</option>
-<option value="net_income">Net income (USD bn)</option>
-<option value="free_cash_flow">Free cash flow (USD bn)</option>
-</select>
-<div class="key"><span><span class="sw" data-c="0"></span>NVIDIA</span><span><span class="sw" data-c="1"></span>AMD</span></div>
-<div class="chart" data-draw="trend" data-source="trend"></div>
-</div>
-<div class="card" id="ttmtable">
-<h2>Last 12 months side by side</h2>
-<p class="note" style="margin-top:0">NVIDIA: 4 quarters to Oct 25, 2026. AMD: 4 quarters to Sep 26, 2026. About one month apart.</p>
-<div class="scroll"><table data-source="ttm" data-row-key="metric"><thead><tr><th data-field="metric">Metric</th><th data-field="unit">Unit</th><th class="n" data-field="nvda">NVIDIA</th><th class="n" data-field="amd">AMD</th><th data-field="formula">How it's worked out</th><th data-field="source">Source</th></tr></thead><tbody data-draw="ttmbody"></tbody></table></div>
-</div>
-</section>
-
-<section id="valuation" hidden>
-<div class="card" id="valtable">
-<h2>What investors pay (Dec 18, 2026 close)</h2>
-<div class="scroll"><table data-source="valuation" data-row-key="metric"><thead><tr><th data-field="metric">Metric</th><th class="n" data-field="nvda">NVIDIA</th><th class="n" data-field="amd">AMD</th><th data-field="meaning">What it means</th></tr></thead><tbody data-draw="valbody"></tbody></table></div>
-<p class="note">Investors pay a premium for AMD on every measure: its price assumes profits grow much faster from a smaller base. Forward P/E uses analyst estimates, not reported results.</p>
-</div>
-</section>
-
-<section id="moat" hidden>
-<div class="card" id="moatcard" data-embeddable>
-<h2>Moat scores (1 weak, 5 strong)</h2>
-<div class="key"><span><span class="sw" data-c="0"></span>NVIDIA</span><span><span class="sw" data-c="1"></span>AMD</span></div>
-<div class="chart" data-draw="moatchart" data-source="moat"></div>
-<p class="note">Scores are my judgement, not reported facts. Totals: NVIDIA 27/30, AMD 20/30. Items marked general knowledge were not taken from the sources.</p>
-<div class="scroll"><table data-source="moat" data-row-key="factor"><thead><tr><th data-field="factor">Factor</th><th data-field="nvda_why">NVIDIA evidence</th><th data-field="amd_why">AMD evidence</th></tr></thead><tbody data-draw="moatbody"></tbody></table></div>
-</div>
-<div class="grid">
-<div class="card"><h2>NVIDIA risks</h2><ul><li>Data Center is 92.9% of quarterly revenue</li><li>Q4 gross margin guided to 71–72%, down from 74.8%</li><li>Q3 operating cash flow $48.3B vs net income $65.3B</li><li>Long-term debt rose from $8.5B to $32.4B in nine months</li></ul></div>
-<div class="card"><h2>AMD risks</h2><ul><li>P/E of 111 leaves little room for a miss</li><li>Q3 free cash flow $0.55B vs $1.53B a year earlier</li><li>Q3 capex $648M vs $258M a year earlier</li><li>NVIDIA spends 2.6x more on R&amp;D</li></ul></div>
-</div>
-</section>
-
-<section id="sources" hidden>
-<div class="card">
-<h2>Sources</h2>
-<ul>
-<li>[1] NVIDIA Q3 FY2027 results, SEC 8-K, Nov 17, 2026</li>
-<li>[2] NVIDIA Q4 and FY2026 results, SEC 8-K, Feb 25, 2026</li>
-<li>[3] AMD Q3 2026 results, SEC 8-K, Nov 3, 2026</li>
-<li>[4] AMD Q4 and FY2025 results, SEC 8-K, Feb 3, 2026</li>
-<li>[5][6] StockAnalysis statistics pages for NVDA and AMD, Dec 18, 2026 close</li>
-</ul>
-<h2 style="margin-top:var(--cds-gap-md)">Method</h2>
-<ul>
-<li>Last 12 months = latest full year + this year's 9 months − last year's 9 months</li>
-<li>Growth = this period ÷ same period a year earlier − 1</li>
-<li>Margin = profit line ÷ revenue</li>
-<li>Free cash flow = operating cash flow − capital expenditure</li>
-<li>Net cash = cash + short-term debt securities − total debt</li>
-<li>All figures were checked against the source pages in Chrome on Dec 21, 2026</li>
-</ul>
-</div>
-</section>
-<p class="data-note">Raw data: <a href="data/ttm.csv">ttm.csv</a> · <a href="data/valuation.csv">valuation.csv</a> · <a href="data/trend.csv">trend.csv</a> · <a href="data/segments.csv">segments.csv</a> · <a href="data/moat.csv">moat.csv</a></p>
-</div>
-<script>
-(function(){
-  const show=(name)=>{document.querySelectorAll('.nv .tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));document.querySelectorAll('.nv section').forEach(s=>{s.hidden=s.id!==name});dash.setLink(name);};
-  document.querySelectorAll('.nv .tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-  const h=(location.hash||'').slice(1);if(['overview','financials','valuation','moat','sources'].includes(h))show(h);
-  document.querySelectorAll('#trendpick').forEach(s=>s.addEventListener('change',()=>dash.draw('trend')));
-})();
-document.querySelectorAll('.nv .sw[data-c]').forEach(e=>{e.style.background=['#0b8a3e','#d62f2f'][+e.dataset.c];e.style.border='1px solid #000';});
-window.nvCol=(i)=>['#0b8a3e','#d62f2f','#2a6fdb','#e0a100'][i];
-window.nvTip=(el)=>{let t=el.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;el.appendChild(t);}return t;};
-dash.draw('kpi',(el)=>{const d=dash.data(el.dataset.source);if(d.status!=='ok'){el.textContent='—';return;}const [k,v]=el.dataset.where.split('=');const r=d.data.find(x=>x[k]===v);el.textContent=r?r[el.dataset.field]:'NA';});
-window.nvRows=(el,id,cols,numCols)=>{const d=dash.data(id);el.replaceChildren();if(d.status!=='ok'){const tr=el.insertRow();const td=tr.insertCell();td.colSpan=cols.length;td.textContent=d.status==='error'?'Could not load this table.':'—';return;}d.data.forEach(r=>{const tr=el.insertRow();cols.forEach(c=>{const td=tr.insertCell();td.textContent=r[c];if(numCols.includes(c))td.className='n';});});};
-dash.draw('ttmbody',(el)=>nvRows(el,'ttm',['metric','unit','nvda','amd','formula','source'],['nvda','amd']));
-dash.draw('valbody',(el)=>nvRows(el,'valuation',['metric','nvda','amd','meaning'],['nvda','amd']));
-dash.draw('moatbody',(el)=>nvRows(el,'moat',['factor','nvda_why','amd_why'],[]));
-window.nvGroupedBars=(el,groups,series,fmt,label,horizontal)=>{
-  el.replaceChildren();const W=el.clientWidth||600;
-  const m={t:10,r:10,b:40,l:horizontal?240:40};const H=horizontal?groups.length*44+m.t+m.b:260;
-  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label);
-  const max=d3.max(groups,g=>d3.max(series,s=>g.vals[s.key]))||1;
-  const tip=nvTip(el);
-  const show=(e,g,s)=>{tip.hidden=false;tip.textContent=s.name+' · '+g.name+': '+fmt(g.vals[s.key]);const b=el.getBoundingClientRect();tip.style.left=Math.min(e.clientX-b.left+10,W-160)+'px';tip.style.top=(e.clientY-b.top-30)+'px';};
-  if(horizontal){
-    const y=d3.scaleBand().domain(groups.map(g=>g.name)).range([m.t,H-m.b]).padding(0.25);const x=d3.scaleLinear().domain([0,max]).range([m.l,W-m.r]);
-    const ys=d3.scaleBand().domain(series.map(s=>s.key)).range([0,y.bandwidth()]).padding(0.1);
-    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(5));
-    svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y));
-    groups.forEach(g=>series.forEach((s,i)=>{svg.append('rect').attr('x',m.l).attr('y',y(g.name)+ys(s.key)).attr('height',ys.bandwidth()).attr('width',x(g.vals[s.key])-m.l).style('fill',nvCol(i)).on('mousemove',e=>show(e,g,s)).on('mouseleave',()=>{tip.hidden=true;});}));
-  } else {
-    const x=d3.scaleBand().domain(groups.map(g=>g.name)).range([m.l,W-m.r]).padding(0.25);const y=d3.scaleLinear().domain([0,max]).nice().range([H-m.b,m.t]);
-    const xs=d3.scaleBand().domain(series.map(s=>s.key)).range([0,x.bandwidth()]).padding(0.1);
-    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x));
-    svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
-    groups.forEach(g=>series.forEach((s,i)=>{if(g.vals[s.key]==null)return;svg.append('rect').attr('x',x(g.name)+xs(s.key)).attr('y',y(g.vals[s.key])).attr('width',xs.bandwidth()).attr('height',y(0)-y(g.vals[s.key])).style('fill',nvCol(i)).on('mousemove',e=>show(e,g,s)).on('mouseleave',()=>{tip.hidden=true;});svg.append('text').attr('x',x(g.name)+xs(s.key)+xs.bandwidth()/2).attr('y',y(g.vals[s.key])-4).attr('text-anchor','middle').text(fmt(g.vals[s.key]));}));
-  }
-};
-dash.draw('trend',(el)=>{const d=dash.data('trend');if(d.status!=='ok'){el.textContent=d.status==='error'?'Could not load the trend data.':'—';return;}
-  const sel=document.querySelector('#trendpick');const key=sel?sel.value:'revenue';
-  const names=['Two years ago','Last fiscal year','Last 12 months'];
-  const groups=[1,2,3].map(o=>{const n=d.data.find(r=>r.company==='NVIDIA'&&+r.order===o),a=d.data.find(r=>r.company==='AMD'&&+r.order===o);return {name:names[o-1],vals:{nvda:+n[key],amd:+a[key]}};});
-  nvGroupedBars(el,groups,[{key:'nvda',name:'NVIDIA'},{key:'amd',name:'AMD'}],v=>d3.format(',.1f')(v),'Trend of '+key+' for NVIDIA and AMD',false);});
-dash.draw('moatchart',(el)=>{const d=dash.data('moat');if(d.status!=='ok'){el.textContent='—';return;}
-  nvGroupedBars(el,d.data.map(r=>({name:r.factor,vals:{nvda:+r.nvda,amd:+r.amd}})),[{key:'nvda',name:'NVIDIA'},{key:'amd',name:'AMD'}],v=>v+' / 5','Moat scores by factor',true);});
-dash.draw('seg',(el)=>{const d=dash.data('segments');if(d.status!=='ok'){el.textContent='—';return;}
-  el.replaceChildren();const W=el.clientWidth||600;const rows=['NVIDIA','AMD'];const H=150;const m={l:70,r:10,t:10};
-  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Revenue mix by segment for each company');
-  const x=d3.scaleLinear().domain([0,100]).range([m.l,W-m.r]);const tip=nvTip(el);
-  rows.forEach((c,ri)=>{let acc=0;const y=m.t+ri*65;svg.append('text').attr('x',0).attr('y',y+22).text(c);
-    d.data.filter(r=>r.company===c).forEach((r,i)=>{const w=x(acc+ +r.share_pct)-x(acc);svg.append('rect').attr('x',x(acc)).attr('y',y).attr('width',Math.max(w-1,0)).attr('height',34).style('fill',nvCol(i)).on('mousemove',e=>{tip.hidden=false;tip.textContent=r.segment+': $'+r.revenue_bn+'B ('+r.share_pct+'%)';const b=el.getBoundingClientRect();tip.style.left=Math.min(e.clientX-b.left+10,W-180)+'px';tip.style.top=(e.clientY-b.top-30)+'px';}).on('mouseleave',()=>{tip.hidden=true;});
-      if(w>70)svg.append('text').attr('x',x(acc)+4).attr('y',y+50).text(r.segment+' '+r.share_pct+'%');acc+= +r.share_pct;});});
-  el.style.minHeight='150px';});
-</script>
-
-<script>window.addEventListener('resize',()=>Object.keys(dash._f).forEach(k=>dash.draw(k)));</script>
-</body></html>
+const DATA={"ttm":[{"metric":"Revenue","unit":"USD bn","nvda":"361.8","amd":"45.4","source":"[1][2][3][4]","formula":"FY + 9M current - 9M prior"},{"metric":"Revenue growth (9M YoY)","unit":"%","nvda":"98.7","amd":"44.3","source":"[1][3]","formula":"9M current / 9M prior - 1"},{"metric":"Gross margin","unit":"%","nvda":"74.9","amd":"53.7","source":"calc","formula":"Gross profit / revenue"},{"metric":"Operating income","unit":"USD bn","nvda":"239.1","amd":"8.1","source":"[1][2][3][4]","formula":"TTM"},{"metric":"Operating margin","unit":"%","nvda":"66.1","amd":"17.7","source":"calc","formula":"Operating income / revenue"},{"metric":"Net income","unit":"USD bn","nvda":"226.3","amd":"7.6","source":"[1][2][3][4]","formula":"TTM"},{"metric":"Operating cash flow","unit":"USD bn","nvda":"158.9","amd":"8.8","source":"[1][2][3][4]","formula":"AMD continuing ops only"},{"metric":"Capital expenditure","unit":"USD bn","nvda":"10.1","amd":"2.1","source":"[1][2][3][4]","formula":"TTM"},{"metric":"Free cash flow","unit":"USD bn","nvda":"148.7","amd":"6.8","source":"calc","formula":"Operating cash flow - capex"},{"metric":"R&D","unit":"USD bn","nvda":"26.3","amd":"10.1","source":"[1][2][3][4]","formula":"TTM"},{"metric":"Cash and equivalents","unit":"USD bn","nvda":"29.1","amd":"7.4","source":"[1][3]","formula":"Quarter end"},{"metric":"Total debt","unit":"USD bn","nvda":"32.4","amd":"7.1","source":"[1][3]","formula":"Quarter end"},{"metric":"Net cash","unit":"USD bn","nvda":"21.1","amd":"8.7","source":"calc","formula":"Cash + marketable debt securities / ST investments - debt"}],"valuation":[{"metric":"Share price (USD)","nvda":"141.22","amd":"512.84","meaning":"On its own, says nothing about cheap or expensive"},{"metric":"Market cap (USD bn)","nvda":"3,400","amd":"849.4","meaning":"What the whole company is worth on the stock market"},{"metric":"Enterprise value (USD bn)","nvda":"3,360","amd":"842.9","meaning":"Market cap plus debt minus cash"},{"metric":"P/E TTM (x)","nvda":"15.2","amd":"111.2","meaning":"Dollars paid for each $1 of yearly profit"},{"metric":"Forward P/E (x; analyst estimate)","nvda":"9.8","amd":"34.0","meaning":"Same, using analysts' forecast of next year's profit"},{"metric":"EV/Sales TTM (x)","nvda":"9.3","amd":"18.6","meaning":"Company value per $1 of yearly sales"},{"metric":"EV/EBITDA (x)","nvda":"13.8","amd":"75.6","meaning":"Company value per $1 of profit before interest, tax and depreciation"},{"metric":"FCF yield (%)","nvda":"4.4","amd":"0.8","meaning":"Free cash flow as a share of market cap"}],"trend":[{"company":"NVIDIA","period":"FY25 (Jan 26 2025)","order":"1","revenue":"130.5","gross_margin":"75.0","operating_margin":"62.4","net_income":"72.9","free_cash_flow":"60.9"},{"company":"NVIDIA","period":"FY26 (Jan 25 2026)","order":"2","revenue":"215.9","gross_margin":"71.1","operating_margin":"60.4","net_income":"120.1","free_cash_flow":"96.7"},{"company":"NVIDIA","period":"TTM to Oct 25 2026","order":"3","revenue":"361.8","gross_margin":"74.9","operating_margin":"66.1","net_income":"226.3","free_cash_flow":"148.7"},{"company":"AMD","period":"FY24 (Dec 28 2024)","order":"1","revenue":"25.8","gross_margin":"49.4","operating_margin":"7.4","net_income":"1.6","free_cash_flow":"2.4"},{"company":"AMD","period":"FY25 (Dec 27 2025)","order":"2","revenue":"34.6","gross_margin":"49.5","operating_margin":"10.7","net_income":"4.3","free_cash_flow":"5.5"},{"company":"AMD","period":"TTM to Sep 26 2026","order":"3","revenue":"45.4","gross_margin":"53.7","operating_margin":"17.7","net_income":"7.6","free_cash_flow":"6.8"}],"segments":[{"company":"NVIDIA","segment":"Data Center","revenue_bn":"107.6","share_pct":"92.9"},{"company":"NVIDIA","segment":"Edge Computing","revenue_bn":"8.2","share_pct":"7.1"},{"company":"AMD","segment":"Data Center","revenue_bn":"8.546","share_pct":"63.9"},{"company":"AMD","segment":"Client","revenue_bn":"2.949","share_pct":"22.0"},{"company":"AMD","segment":"Embedded","revenue_bn":"1.109","share_pct":"8.3"},{"company":"AMD","segment":"Gaming","revenue_bn":"0.773","share_pct":"5.8"}],"moat":[{"factor":"Technology","nvda":"5","amd":"4","nvda_why":"74.9% gross margin; 93% data center mix","amd_why":"Data center now 64% of revenue"},{"factor":"Software/ecosystem","nvda":"5","amd":"3","nvda_why":"CUDA developer base (general knowledge)","amd_why":"ROCm still catching up (general knowledge)"},{"factor":"Switching costs","nvda":"5","amd":"3","nvda_why":"Code written for CUDA (general knowledge)","amd_why":"x86 CPUs easy to swap in (general knowledge)"},{"factor":"Pricing power","nvda":"5","amd":"3","nvda_why":"Gross margin 21 points above AMD","amd_why":"53.7% margin and rising"},{"factor":"Scale/supply access","nvda":"5","amd":"3","nvda_why":"$361.8B revenue; $10.1B capex","amd_why":"Revenue one-eighth of NVIDIA's"},{"factor":"Customer concentration (5 = low risk)","nvda":"2","amd":"4","nvda_why":"93% of revenue from one segment","amd_why":"Four segments"}]};
+const $=s=>document.querySelector(s),CO=[['nvda','NVIDIA','#2B5C94'],['amd','AMD','#A8374A']];
+const SHADES={NVIDIA:['#2B5C94','#a9c0d8'],AMD:['#A8374A','#c47582','#d9a3ac','#ecd0d5']};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const table=(id,rows,cols)=>{$(id).innerHTML='<thead><tr>'+cols.map(c=>`<th class="${c[2]||''}">${c[1]}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>`<td class="${c[2]||''}">${esc(r[c[0]])}</td>`).join('')+'</tr>').join('')+'</tbody>';};
+const get=(t,m)=>DATA[t].find(r=>r.metric===m);
+$('#kpis').innerHTML=[['Revenue, last twelve months',get('ttm','Revenue'),v=>'$'+v+'bn'],['Gross margin',get('ttm','Gross margin'),v=>v+'%'],['Nine-month revenue growth',get('ttm','Revenue growth (9M YoY)'),v=>v+'%'],['Price to trailing earnings',get('valuation','P/E TTM (x)'),v=>v+'x']]
+ .map(([l,r,f])=>`<div><span>${l}</span><div class="pairfig"><b>${f(r.nvda)}</b><em>NVIDIA</em><b>${f(r.amd)}</b><em>AMD</em></div></div>`).join('');
+table('#ttm',DATA.ttm,[['metric','Metric'],['unit','Unit'],['nvda','NVIDIA','n'],['amd','AMD','n'],['formula','Working'],['source','Source']]);
+table('#val',DATA.valuation,[['metric','Metric'],['nvda','NVIDIA','n'],['amd','AMD','n'],['meaning','Meaning']]);
+table('#moatt',DATA.moat,[['factor','Factor'],['nvda_why','NVIDIA evidence'],['amd_why','AMD evidence']]);
+const tipFor=el=>{const t=d3.select(el).append('div').attr('class','tip').attr('hidden',true);return s=>s.on('mousemove',(e,d)=>{const b=el.getBoundingClientRect();t.attr('hidden',null).text(d.tip).style('left',Math.min(e.clientX-b.left+12,b.width-190)+'px').style('top',e.clientY-b.top-36+'px');}).on('mouseleave',()=>t.attr('hidden',true));};
+function seg(){const el=$('#seg');el.innerHTML='';const W=el.clientWidth,narrow=W<620,svg=d3.select(el).append('svg').attr('width',W).attr('role','img').attr('aria-label','Revenue mix by segment'),tip=tipFor(el),x=d3.scaleLinear([0,100],[0,W]);let y=0;
+ ['NVIDIA','AMD'].forEach(c=>{let a=0;const rows=DATA.segments.filter(r=>r.company===c).map((r,i)=>{const o={...r,x0:a,i,tip:`${r.segment}: $${(+r.revenue_bn).toFixed(1)}bn, ${r.share_pct}%`};a+=+r.share_pct;return o;});
+  svg.append('text').attr('y',y+13).style('font-weight',700).text(c);
+  tip(svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',d=>x(d.x0)).attr('y',y+22).attr('height',30).attr('width',d=>Math.max(1,x(+d.share_pct)-2)).attr('fill',d=>SHADES[c][d.i]));
+  if(narrow){rows.forEach((d,i)=>{svg.append('rect').attr('y',y+62+i*19).attr('width',10).attr('height',10).attr('fill',SHADES[c][i]);svg.append('text').attr('x',16).attr('y',y+71+i*19).text(`${d.segment} ${d.share_pct}%`);});y+=78+rows.length*19;}
+  else{rows.forEach((d,i)=>{const last=i===rows.length-1;svg.append('text').attr('x',last?W-2:x(d.x0)).attr('y',y+69+(last&&c==='AMD'?17:0)).attr('text-anchor',last?'end':'start').text(`${d.segment} ${d.share_pct}%`);});y+=c==='AMD'?92:92;}});
+ svg.attr('height',y);}
+function trend(){const el=$('#trend'),k=$('#pick').value;el.innerHTML='';const W=el.clientWidth,H=280,m={t:22,r:0,b:28,l:0},money=!k.includes('margin');
+ const names=['Two years ago','Last fiscal year','Last twelve months'],svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Trend'),tip=tipFor(el);
+ const rows=[1,2,3].flatMap(o=>CO.map(([id,n,c])=>{const r=DATA.trend.find(r=>r.company===n&&+r.order===o),v=+r[k];return{g:o,id,c,v,tip:`${n}, ${r.period}: ${money?'$'+v+'bn':v+'%'}`};}));
+ const x=d3.scaleBand([1,2,3],[m.l,W-m.r]).padding(.3),xs=d3.scaleBand(['nvda','amd'],[0,x.bandwidth()]).padding(.08),y=d3.scaleLinear([0,d3.max(rows,d=>d.v)],[H-m.b,m.t]);
+ svg.append('line').attr('x2',W).attr('y1',H-m.b).attr('y2',H-m.b).attr('stroke','#59636e');
+ tip(svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',d=>x(d.g)+xs(d.id)).attr('width',xs.bandwidth()).attr('y',d=>y(d.v)).attr('height',d=>y(0)-y(d.v)).attr('fill',d=>d.c));
+ svg.append('g').selectAll('text').data(rows).join('text').attr('x',d=>x(d.g)+xs(d.id)+xs.bandwidth()/2).attr('y',d=>y(d.v)-6).attr('text-anchor','middle').text(d=>d.v.toFixed(1)+(money?'':'%'));
+ svg.append('g').selectAll('text').data([1,2,3]).join('text').attr('x',d=>x(d)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').text(d=>names[d-1]);}
+function moat(){const el=$('#moatc');el.innerHTML='';const W=el.clientWidth,narrow=W<620,l=narrow?0:270,row=narrow?52:38,svg=d3.select(el).append('svg').attr('width',W).attr('height',row*DATA.moat.length+26).attr('role','img').attr('aria-label','Scores by factor'),tip=tipFor(el),x=d3.scaleLinear([1,5],[l+10,W-14]);
+ DATA.moat.forEach((r,i)=>{const y=i*row+(narrow?34:20);svg.append('text').attr('x',0).attr('y',narrow?y-14:y+4).text(r.factor);
+  svg.append('line').attr('x1',x(1)).attr('x2',x(5)).attr('y1',y).attr('y2',y).attr('stroke','#dfe4e9');
+  svg.append('line').attr('x1',x(+r.amd)).attr('x2',x(+r.nvda)).attr('y1',y).attr('y2',y).attr('stroke','#59636e').attr('stroke-width',2);
+  tip(svg.append('g').selectAll('circle').data(CO.map(([id,n,c])=>({id,c,v:+r[id],tip:`${n}: ${r[id]} of 5`}))).join('circle').attr('cx',d=>x(d.v)).attr('cy',y).attr('r',7).attr('fill',d=>d.c));});
+ svg.append('g').selectAll('text').data([1,2,3,4,5]).join('text').attr('x',d=>x(d)).attr('y',row*DATA.moat.length+18).attr('text-anchor','middle').text(d=>d);}
+const draw=()=>{if(!$('#overview').hidden)seg();if(!$('#financials').hidden)trend();if(!$('#moat').hidden)moat();};
+const TABS=[['overview','Overview'],['financials','Financials'],['valuation','Valuation'],['moat','Moat and risks'],['sources','Sources and method']];
+const show=id=>{TABS.forEach(([t])=>{$('#'+t).hidden=t!==id;$(`[data-t=${t}]`).setAttribute('aria-selected',t===id);});history.replaceState(null,'','#'+id);draw();};
+$('#tabs').innerHTML=TABS.map(([t,n])=>`<button class="tab" role="tab" data-t="${t}" aria-controls="${t}">${n}</button>`).join('');
+$('#tabs').onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);
+$('#pick').onchange=trend;addEventListener('resize',draw);
+const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:'overview');
+</script></body></html>

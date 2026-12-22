@@ -1,9 +1,9 @@
 metric,nvda,amd,meaning
-Share price (USD),141.22,512.84,Price alone says nothing about cheap or expensive
+Share price (USD),141.22,512.84,"On its own, says nothing about cheap or expensive"
 Market cap (USD bn),3400,849.4,What the whole company is worth on the stock market
 Enterprise value (USD bn),3360,842.9,Market cap plus debt minus cash
 P/E TTM (x),15.2,111.2,Dollars paid for each $1 of yearly profit
-Forward P/E (x; analyst estimate),9.8,34.0,Same but using next year's expected profit
+Forward P/E (x; analyst estimate),9.8,34.0,"Same, using analysts' forecast of next year's profit"
 EV/Sales TTM (x),9.3,18.6,Company value per $1 of yearly sales
-EV/EBITDA (x),13.8,75.6,Company value per $1 of operating cash-like profit
+EV/EBITDA (x),13.8,75.6,"Company value per $1 of profit before interest, tax and depreciation"
 FCF yield (%),4.4,0.8,Free cash flow as a share of market cap
