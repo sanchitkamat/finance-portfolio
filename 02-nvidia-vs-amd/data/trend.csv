@@ -1,0 +1,7 @@
+company,period,order,revenue,gross_margin,operating_margin,net_income,free_cash_flow
+NVIDIA,FY25 (Jan 26 2025),1,130.5,75.0,62.4,72.9,60.9
+NVIDIA,FY26 (Jan 25 2026),2,215.9,71.1,60.4,120.1,96.7
+NVIDIA,TTM to Oct 25 2026,3,361.8,74.9,66.1,226.3,148.7
+AMD,FY24 (Dec 28 2024),1,25.8,49.4,7.4,1.6,2.4
+AMD,FY25 (Dec 27 2025),2,34.6,49.5,10.7,4.3,5.5
+AMD,TTM to Sep 26 2026,3,45.4,53.7,17.7,7.6,6.8

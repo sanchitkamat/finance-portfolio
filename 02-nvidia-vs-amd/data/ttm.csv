@@ -1,0 +1,14 @@
+metric,unit,nvda,amd,source,formula
+Revenue,USD bn,361.8,45.4,"[1][2][3][4]",FY + 9M current - 9M prior
+Revenue growth (9M YoY),%,98.7,44.3,"[1][3]",9M current / 9M prior - 1
+Gross margin,%,74.9,53.7,calc,Gross profit / revenue
+Operating income,USD bn,239.1,8.1,"[1][2][3][4]",TTM
+Operating margin,%,66.1,17.7,calc,Operating income / revenue
+Net income,USD bn,226.3,7.6,"[1][2][3][4]",TTM
+Operating cash flow,USD bn,158.9,8.8,"[1][2][3][4]",AMD continuing ops only
+Capital expenditure,USD bn,10.1,2.1,"[1][2][3][4]",TTM
+Free cash flow,USD bn,148.7,6.8,calc,Operating cash flow - capex
+R&D,USD bn,26.3,10.1,"[1][2][3][4]",TTM
+Cash and equivalents,USD bn,29.1,7.4,"[1][3]",Quarter end
+Total debt,USD bn,32.4,7.1,"[1][3]",Quarter end
+Net cash,USD bn,21.1,8.7,calc,Cash + marketable debt securities / ST investments - debt
